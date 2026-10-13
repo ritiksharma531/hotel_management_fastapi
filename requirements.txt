@@ -1,0 +1,22 @@
+# Web framework + server
+fastapi
+uvicorn[standard]
+python-multipart        # needed for OAuth2PasswordRequestForm (login form)
+
+# Database (async SQLAlchemy)
+sqlalchemy[asyncio]       # [asyncio] pulls in greenlet, required for async engine
+aiosqlite               # async SQLite driver; swap for asyncpg / aiomysql if you use Postgres / MySQL
+
+# Validation + settings
+pydantic
+pydantic-settings
+email-validator         # needed for pydantic EmailStr
+
+# Auth
+python-jose[cryptography]   # jwt
+pwdlib[argon2]              # PasswordHash.recommended() uses argon2
+
+# Testing
+pytest
+pytest-asyncio
+httpx                   # needed by fastapi.testclient.TestClient

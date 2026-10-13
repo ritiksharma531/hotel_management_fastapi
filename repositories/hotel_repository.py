@@ -14,7 +14,7 @@ class HotelRepository:
 
     async def is_hotel_available(self, hid: int):
         result = await self.db.execute(select(Hotel).where(Hotel.hid == hid))
-        return result.scalars().all()
+        return result.scalar()
 
 
     async def add_hotel(self, hotel: Hotel):

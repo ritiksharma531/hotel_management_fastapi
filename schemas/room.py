@@ -8,7 +8,7 @@ class AddRoomRequest(BaseModel):
 
     @field_validator('room_type')
     @classmethod
-    def check_room_type(cls, value: str) -> str:
+    def check_room_type(cls, value: str):
         if value.lower() in ['regular', 'premium']:
             return value.lower()
         raise ValueError('Allowed room types are regular and premium')
@@ -28,15 +28,6 @@ class BookRoomRequest(BaseModel):
         if self.check_in_date>=self.check_out_date:
             raise ValueError("check in date must be less than check out date")
         return self
-
-class AddRoomResponse(BaseModel):
-    room_id: int
-    room_type: Literal['regular', 'premium']
-    price: int
-    hid: int
-
-    model_config = {"from_attributes": True}
-
 
 class RoomResponse(BaseModel):
     room_id: int

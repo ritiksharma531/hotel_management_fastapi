@@ -4,7 +4,7 @@ from dependencies import get_hotel_service, get_current_user, get_room_service
 from logs.logger import logger
 from schemas.api_response import APIResponse
 from schemas.hotel import AddHotelRequest, HotelResponse, GetAvailabilityRequest
-from schemas.room import RoomResponse, AddRoomRequest, AddRoomResponse
+from schemas.room import RoomResponse, AddRoomRequest
 from services.hotel_service import HotelService
 
 router = APIRouter(
@@ -14,7 +14,7 @@ router = APIRouter(
 
 @router.post('', status_code=status.HTTP_201_CREATED, response_model=APIResponse)
 async def add_hotel(add_hotel_request: AddHotelRequest, user: dict = Depends(get_current_user), hotel_service: HotelService = Depends(get_hotel_service)):
-    logger.info(f'add hotel endpoint hit by {user.get('uid')}')
+    logger.info(f'add hotel endpoint hit by user with id {user.get('uid')}')
     result = await hotel_service.add_hotel(user, add_hotel_request)
     return APIResponse(
         success=True,
@@ -24,7 +24,7 @@ async def add_hotel(add_hotel_request: AddHotelRequest, user: dict = Depends(get
 
 @router.get('', status_code=status.HTTP_200_OK, response_model=APIResponse)
 async def view_all_hotels(user: dict = Depends(get_current_user), hotel_service: HotelService = Depends(get_hotel_service)):
-    logger.info(f'view all hotels endpoint hit by {user.get('uid')}')
+    logger.info(f'view all hotels endpoint hit by user with id {user.get('uid')}')
     result = await hotel_service.view_all_hotels(user)
     data = []
     for hotel in result:
@@ -36,18 +36,18 @@ async def view_all_hotels(user: dict = Depends(get_current_user), hotel_service:
     )
 
 @router.post('/{hid}/rooms', status_code=status.HTTP_201_CREATED, response_model=APIResponse)
-async def add_room(hid, new_room: AddRoomRequest, user: dict = Depends(get_current_user), room_service: RoomService = Depends(get_room_service)):
-    logger.info(f'add room endpoint hit by {user.get('uid')}')
+async def add_room(hid: int, new_room: AddRoomRequest, user: dict = Depends(get_current_user), room_service: RoomService = Depends(get_room_service)):
+    logger.info(f'add room endpoint hit by user with id {user.get('uid')}')
     result = await room_service.add_room(hid, new_room, user)
     return APIResponse(
         success=True,
         message='Room Added Successfully',
-        data=AddRoomResponse.model_validate(result).model_dump()
+        data=RoomResponse.model_validate(result).model_dump()
     )
 
 @router.get('/{hid}/rooms', status_code=status.HTTP_200_OK, response_model=APIResponse)
 async def get_available_rooms(hid: int, get_availability_request: GetAvailabilityRequest = Query(), hotel_service: HotelService = Depends(get_hotel_service), user: dict = Depends(get_current_user)):
-    logger.info(f'get available rooms endpoint hit by {user.get('uid')}')
+    logger.info(f'get available rooms endpoint hit by user with id {user.get('uid')}')
     result = await hotel_service.get_available_rooms(hid, get_availability_request, user)
     data = []
     for room in result:

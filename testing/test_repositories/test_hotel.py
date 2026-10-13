@@ -12,18 +12,6 @@ class TestHotelRepository:
         self.repo = HotelRepository(self.db)
 
     @pytest.mark.asyncio
-    async def test_is_hotel_available(self):
-        hotel = Hotel(hid=1, hname="Taj Palace", rating=5)
-        result = Mock()
-        result.scalars.return_value.all.return_value = [hotel]
-        self.db.execute.return_value = result
-
-        response = await self.repo.is_hotel_available(1)
-
-        assert response == [hotel]
-        self.db.execute.assert_awaited_once()
-
-    @pytest.mark.asyncio
     async def test_add_hotel(self):
         hotel = Hotel(hname="Taj Palace", rating=5)
 

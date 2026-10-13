@@ -1,7 +1,7 @@
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.exceptions import RequestValidationError
-
+import models
 from database.database import engine, Base
 from exceptions.exception_handlers import handle_not_found, handle_forbidden, handle_unauthenticated, \
     handle_conflict_error, handle_validation_error
