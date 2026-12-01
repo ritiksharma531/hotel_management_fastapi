@@ -34,7 +34,7 @@ class AuthService:
         encode = {'sub': email, 'id': user_id, 'role': role}
         expires = datetime.now(timezone.utc) + expires_delta
         encode.update({'exp': expires})
-        return jwt.encode(encode, settings.SECRET_KEY, algorithm=settings.JWT_ALGORITHM)
+        return jwt.encode(encode, settings.SECRET_KEY, algorithm='HS256')
 
 
     async def register_user(self, new_user: RegisterUserRequest):
