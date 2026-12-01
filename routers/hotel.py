@@ -6,6 +6,7 @@ from schemas.api_response import APIResponse
 from schemas.hotel import AddHotelRequest, HotelResponse, GetAvailabilityRequest
 from schemas.room import RoomResponse, AddRoomRequest
 from services.hotel_service import HotelService
+from services.room_service import RoomService
 
 router = APIRouter(
     prefix='/hotels',
