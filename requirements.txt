@@ -6,6 +6,7 @@ python-multipart>=0.0.9,<1.0.0      # Required for OAuth2PasswordRequestForm (lo
 # Database (async SQLAlchemy + SQLite driver)
 sqlalchemy[asyncio]>=2.0.30,<3.0.0  # Pulls in greenlet for async engine
 aiosqlite>=0.20.0,<1.0.0            # Async SQLite driver (use asyncpg/aiomysql for Postgres/MySQL)
+asyncpg>=0.29.0,<1.0.0              # Async PostgreSQL driver
 
 # Data validation & environment settings
 pydantic>=2.8.0,<3.0.0
