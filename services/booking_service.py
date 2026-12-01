@@ -31,7 +31,7 @@ class BookingService:
         room = await self.room_repository.is_room_available(book_room_request)
 
         if room is None :
-            logger.error(f"User with id {user.get("uid")} tried to book room but room not available")
+            logger.error(f'User with id {user.get("uid")} tried to book room but room not available')
             raise NotFoundException('Room not available')
 
         check_in_date = book_room_request.check_in_date
