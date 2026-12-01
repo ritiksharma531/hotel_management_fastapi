@@ -52,7 +52,7 @@ async def get_current_user(token: Annotated[str, Depends(oauth2_bearer)]):
     try:
         if token is None:
             raise UnauthenticatedException('Register or Login first')
-        payload = jwt.decode(token, settings.SECRET_KEY, algorithms='HS256')
+        payload = jwt.decode(token, settings.SECRET_KEY, algorithms=[settings.JWT_ALGORITHM])
         email = payload.get('sub')
         user_id = payload.get('id')
         role = payload.get('role')
