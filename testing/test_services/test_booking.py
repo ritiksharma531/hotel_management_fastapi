@@ -119,7 +119,7 @@ class TestBooking:
 
         response = await self.booking_service.get_bookings(self.user)
 
-        self.booking_repository.get_my_bookings.assert_awaited_once_with(self.user.get('uid'))
+        self.booking_repository.get_my_bookings.assert_awaited_once_with(self.user.get("uid"))
         self.booking_repository.get_all_bookings.assert_not_called()
         assert response == result
 

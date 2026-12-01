@@ -18,20 +18,20 @@ class HotelService:
             rating=add_hotel_request.rating
         )
         result = await self.hotel_repository.add_hotel(hotel_model)
-        logger.info(f'User with id {user.get('uid')} added a hotel')
+        logger.info(f'User with id {user.get("uid")} added a hotel')
         return result
 
 
     async def view_all_hotels(self, user: dict):
         result = await self.hotel_repository.get_hotels()
-        logger.info(f'User with id {user.get('uid')} viewed all hotels')
+        logger.info(f'User with id {user.get("uid")} viewed all hotels')
         return result
 
     async def get_available_rooms(self, hid, request: GetAvailabilityRequest, user:dict):
         if not await self.hotel_repository.is_hotel_available(hid):
-            logger.error(f'User with id {user.get('uid')} tried to view rooms but hotel not found')
+            logger.error(f'User with id {user.get("uid")} tried to view rooms but hotel not found')
             raise NotFoundException('Hotel not found')
 
         rooms = await self.hotel_repository.get_available_rooms(hid, request.check_in_date, request.check_out_date)
-        logger.info(f'User with id {user.get('uid')} viewed room availability')
+        logger.info(f'User with id {user.get("uid")} viewed room availability')
         return rooms

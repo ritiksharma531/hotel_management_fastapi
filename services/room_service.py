@@ -16,7 +16,7 @@ class RoomService:
 
     async def add_room(self, hid: int, new_room: AddRoomRequest, user: dict):
         if user.get('role') != 'admin':
-            logger.error(f'User with id {user.get('uid')} tried to add room')
+            logger.error(f'User with id {user.get("uid")} tried to add room')
             raise ForbiddenException('Only admin allowed')
 
         if not await self.is_hotel_available(hid):
@@ -30,5 +30,5 @@ class RoomService:
         )
 
         result = await self.room_repository.add_room(new_room_model)
-        logger.info(f'User with id {user.get('uid')} added room')
+        logger.info(f'User with id {user.get("uid")} added room')
         return result
